@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER LUMIÈRE | Hair, Color &amp; Bridal Beauty Studio (Concept Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-champagne: #fdf9f5;
+      --bg-blush: #f6ede6;
+      --bg-silk: #efe2d8;
+      --bg-card: #ffffff;
+      --plum-dark: #26161d;
+      --plum-mid: #3f2530;
+      --rose-gold: #b86b52;
+      --rose-gold-hover: #9e553e;
+      --rose-soft: rgba(184, 107, 82, 0.12);
+      --gold-accent: #c99b63;
+      --ink-primary: #22171c;
+      --ink-secondary: #5e5157;
+      --border-hairline: rgba(38, 22, 29, 0.11);
+      --shadow-editorial: 0 20px 48px rgba(38, 22, 29, 0.08);
+      --shadow-lift: 0 28px 60px rgba(38, 22, 29, 0.14);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 30px;
+      --container-max: 1260px;
+      --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-lux: all 0.36s var(--ease-lux);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-champagne);
+      color: var(--ink-primary);
+      line-height: 1.7;
+      width: 100%;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--plum-dark), var(--rose-gold), var(--gold-accent));
+      z-index: 2500;
+      transition: width 0.08s linear;
+    }
+
+    .demo-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(38, 22, 29, 0.78);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 0.35s var(--ease-lux), visibility 0.35s var(--ease-lux);
+    }
+
+    .demo-modal-backdrop.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .demo-modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      padding: 2.25rem 1.9rem;
+      text-align: center;
+      box-shadow: 0 32px 75px rgba(20, 10, 15, 0.28);
+      animation: modalReveal 0.45s var(--ease-lux) both;
+    }
+
+    @keyframes modalReveal {
+      0% { opacity: 0; transform: translateY(22px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--rose-soft);
+      color: var(--rose-gold);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .demo-modal-card h2 {
+      font-size: clamp(1.85rem, 4vw, 2.25rem);
+      color: var(--plum-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .demo-modal-card p {
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .sinhala-notice {
+      background: var(--bg-blush);
+      border-left: 3.5px solid var(--rose-gold);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      color: var(--ink-primary);
+      font-size: 0.88rem;
+      text-align: left;
+      margin: 1.1rem 0 1.5rem;
+    }
+
+    .demo-top-ribbon {
+      width: 100%;
+      background: var(--plum-dark);
+      color: var(--bg-champagne);
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.48rem 1rem;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.92rem 1.85rem;
+      border-radius: 999px;
+      min-height: 46px;
+      transition: var(--transition-lux);
+    }
+
+    .btn-rose {
+      background: var(--rose-gold);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(184, 107, 82, 0.28);
+    }
+
+    .btn-rose:hover {
+      background: var(--rose-gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(184, 107, 82, 0.36);
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--plum-dark);
+      border: 1.5px solid rgba(38, 22, 29, 0.2);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--plum-dark);
+      background: var(--bg-blush);
+      transform: translateY(-2px);
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(253, 249, 245, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 10px 30px rgba(38, 22, 29, 0.07);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(1.35rem, 2.3vw, 1.72rem);
+      color: var(--plum-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--plum-dark);
+      color: var(--gold-accent);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+      list-style: none;
+    }
+
+    .nav-links a:not(.btn) {
+      font-size: 0.89rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--rose-gold);
+    }
+
+    .mobile-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      color: var(--plum-dark);
+      font-size: 1.55rem;
+    }
+
+    .hero {
+      width: 100%;
+      background: linear-gradient(180deg, var(--bg-blush) 0%, var(--bg-champagne) 100%);
+      padding: 3.25rem 0 4.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.78s var(--ease-lux), transform 0.78s var(--ease-lux);
+    }
+
+    body.salon-ready .hero-anim {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.salon-ready .h-d1 { transition-delay: 0.07s; }
+    body.salon-ready .h-d2 { transition-delay: 0.16s; }
+    body.salon-ready .h-d3 { transition-delay: 0.25s; }
+    body.salon-ready .h-d4 { transition-delay: 0.34s; }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--plum-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.3rem;
+      box-shadow: 0 4px 14px rgba(38, 22, 29, 0.04);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+      color: var(--plum-dark);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose-gold);
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      color: var(--ink-secondary);
+      max-width: 560px;
+      margin-bottom: 1.9rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .metric-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      color: var(--plum-dark);
+      line-height: 1.05;
+    }
+
+    .metric-item span {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .hero-media-wrap {
+      position: relative;
+      min-width: 0;
+    }
+
+    .hero-arch-img {
+      width: 100%;
+      height: clamp(340px, 56vh, 560px);
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 180px 180px var(--radius-lg) var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+      background-color: var(--bg-silk);
+    }
+
+    .hero-note-card {
+      position: absolute;
+      bottom: -18px;
+      left: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-editorial);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      max-width: 300px;
+      animation: gentleFloat 4.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-7px); }
+    }
+
+    .note-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--rose-soft);
+      color: var(--rose-gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.74s var(--ease-lux), transform 0.74s var(--ease-lux);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .r-d1 { transition-delay: 0.07s; }
+    .r-d2 { transition-delay: 0.14s; }
+    .r-d3 { transition-delay: 0.21s; }
+
+    .section {
+      padding: clamp(3.75rem, 7vw, 5.75rem) 0;
+    }
+
+    .section-blush {
+      background: var(--bg-blush);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 2.75rem;
+    }
+
+    .eyebrow {
+      color: var(--rose-gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      display: block;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.25rem, 4.2vw, 3.45rem);
+      color: var(--plum-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-head p {
+      color: var(--ink-secondary);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .story-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+
+    .story-pair img {
+      width: 100%;
+      height: clamp(210px, 31vw, 310px);
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-editorial);
+      background-color: var(--bg-silk);
+      transition: transform 0.5s var(--ease-lux);
+    }
+
+    .story-pair img:hover {
+      transform: scale(1.03);
+    }
+
+    .story-pair img:nth-child(2) {
+      margin-top: 2.25rem;
+    }
+
+    .pillars-stack {
+      display: grid;
+      gap: 1.1rem;
+      margin-top: 1.65rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      gap: 0.95rem;
+      align-items: flex-start;
+      transition: var(--transition-lux);
+    }
+
+    .pillar-card:hover {
+      border-color: rgba(184, 107, 82, 0.45);
+      transform: translateX(4px);
+    }
+
+    .pillar-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-blush);
+      color: var(--plum-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      min-height: 42px;
+      transition: var(--transition-lux);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--plum-dark);
+      color: #ffffff;
+      border-color: var(--plum-dark);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.65rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-editorial);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: var(--transition-lux);
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .service-img-box {
+      height: 225px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-silk);
+    }
+
+    .service-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.55s var(--ease-lux);
+    }
+
+    .service-card:hover .service-img-box img {
+      transform: scale(1.06);
+    }
+
+    .service-cat-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--plum-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .service-price-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: var(--rose-gold);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.82rem;
+      border-radius: 999px;
+    }
+
+    .service-body {
+      padding: 1.45rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-body h3 {
+      font-size: 1.5rem;
+      color: var(--plum-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .service-body p {
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .service-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .service-foot button {
+      color: var(--rose-gold);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .estimator-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 4vw, 2.85rem);
+      box-shadow: var(--shadow-editorial);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .option-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .option-group label.group-title {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--plum-dark);
+      margin-bottom: 0.65rem;
+    }
+
+    .choice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .choice-btn {
+      padding: 0.58rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--bg-champagne);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      min-height: 40px;
+      transition: var(--transition-lux);
+    }
+
+    .choice-btn.active {
+      background: var(--rose-gold);
+      color: #ffffff;
+      border-color: var(--rose-gold);
+    }
+
+    .addons-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .addon-check {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-champagne);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.85rem;
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .addon-check input {
+      accent-color: var(--rose-gold);
+      width: 16px;
+      height: 16px;
+    }
+
+    .estimate-summary {
+      background: var(--plum-dark);
+      color: var(--bg-champagne);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.75rem;
+    }
+
+    .estimate-total {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      color: var(--gold-accent);
+      margin: 0.45rem 0 0.75rem;
+      transition: transform 0.25s var(--ease-lux);
+    }
+
+    .estimate-total.bump {
+      transform: scale(1.04);
+    }
+
+    .estimate-meta {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      padding: 1rem 0;
+      margin: 1rem 0 1.35rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.88rem;
+      color: rgba(253, 249, 245, 0.85);
+    }
+
+    .estimate-meta li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .lookbook-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    .look-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 290px;
+      box-shadow: var(--shadow-editorial);
+      background-color: var(--bg-silk);
+    }
+
+    .look-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.55s var(--ease-lux);
+    }
+
+    .look-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .look-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--plum-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .stylists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.65rem;
+    }
+
+    .stylist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-editorial);
+      transition: var(--transition-lux);
+    }
+
+    .stylist-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .stylist-photo {
+      height: 265px;
+      background-color: var(--bg-silk);
+      overflow: hidden;
+    }
+
+    .stylist-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      transition: transform 0.5s var(--ease-lux);
+    }
+
+    .stylist-card:hover .stylist-photo img {
+      transform: scale(1.05);
+    }
+
+    .stylist-info {
+      padding: 1.45rem;
+    }
+
+    .stylist-info h3 {
+      font-size: 1.5rem;
+      color: var(--plum-dark);
+    }
+
+    .stylist-role {
+      display: block;
+      color: var(--rose-gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0.25rem 0 0.65rem;
+    }
+
+    .stylist-info p {
+      color: var(--ink-secondary);
+      font-size: 0.89rem;
+    }
+
+    .bridal-banner {
+      background: var(--plum-dark);
+      color: var(--bg-champagne);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.25rem;
+      align-items: center;
+      margin-bottom: 4.25rem;
+    }
+
+    .bridal-img {
+      width: 100%;
+      height: clamp(240px, 36vw, 330px);
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: var(--radius-md);
+      background-color: var(--plum-mid);
+    }
+
+    .booking-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 4vw, 2.85rem);
+      box-shadow: var(--shadow-editorial);
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 2.5rem;
+    }
+
+    .studio-details {
+      display: grid;
+      gap: 1.15rem;
+      margin-top: 1.5rem;
+    }
+
+    .detail-row {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .detail-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-blush);
+      color: var(--plum-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .appt-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-champagne);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      color: var(--ink-primary);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--rose-gold);
+    }
+
+    .appt-success {
+      display: none;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-sm);
+      background: rgba(184, 107, 82, 0.12);
+      border: 1px solid var(--rose-gold);
+      color: var(--plum-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    footer {
+      width: 100%;
+      background: var(--plum-dark);
+      color: rgba(253, 249, 245, 0.82);
+      padding: 3.5rem 0 2rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-cols h4 {
+      color: #ffffff;
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-cols ul {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .footer-cols a:hover {
+      color: var(--gold-accent);
+    }
+
+    .footer-base {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (max-width: 1100px) {
+      .lookbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid,
+      .story-grid,
+      .estimator-panel,
+      .bridal-banner,
+      .booking-box {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .services-grid,
+      .stylists-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-cols {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-btn {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border-hairline);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem;
+        gap: 0.85rem;
+        display: none;
+        box-shadow: var(--shadow-editorial);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li a:not(.btn) {
+        display: block;
+        padding: 0.45rem 0;
+      }
+
+      .nav-links li .btn {
+        width: 100%;
+      }
+
+      .hero {
+        padding: 2.25rem 0 3.25rem;
+      }
+
+      .hero-note-card {
+        position: static;
+        margin-top: 0.95rem;
+        max-width: 100%;
+        animation: none;
+      }
+
+      .services-grid,
+      .lookbook-grid,
+      .stylists-grid,
+      .addons-list,
+      .two-col,
+      .footer-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .story-pair img:nth-child(2) {
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .hero-anim {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="demo-modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+    <div class="demo-modal-card">
+      <div class="demo-tag">✦ Beauty &amp; Hair Salon Concept Demo</div>
+      <h2 id="demoTitle">Concept Demo Preview Only</h2>
+      <p>
+        This page is a <strong>concept design demonstration</strong> showcasing a champagne-cream and espresso-plum beauty salon UI, interactive cost estimator, service/lookbook filters, and smooth animations. All pricing, stylists, and details are sample placeholders.
+      </p>
+      <div class="sinhala-notice">
+        <strong>දැනුම්දීමයි:</strong> මෙය Salon &amp; Beauty Studio වෙබ් අඩවියක පෙනුම, animations සහ ක්‍රියාකාරීත්වය පෙන්වීම සඳහා නිර්මාණය කළ <strong>Demo (ආදර්ශ) පිටුවක්</strong> පමණි. මෙහි ඇති මිල ගණන් සහ විස්තර සැබෑ Salon එකක තොරතුරු නොවේ.
+      </div>
+      <button type="button" class="btn btn-rose" id="enterSalonBtn" style="width: 100%;">
+        Enter Salon Concept Demo →
+      </button>
+    </div>
+  </div>
+
+  <div class="demo-top-ribbon">
+    DEMO PREVIEW ONLY — ATELIER LUMIÈRE Beauty &amp; Hair Concept (Sample Pricing &amp; Placeholder Profiles)
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-emblem">✦</span>
+        <span>ATELIER LUMIÈRE</span>
+      </a>
+
+      <button type="button" class="mobile-btn" id="mobileBtn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#story">Philosophy</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#estimator">Cost Estimator</a></li>
+        <li><a href="#lookbook">Lookbook</a></li>
+        <li><a href="#stylists">Stylists</a></li>
+        <li><a href="#booking" class="btn btn-rose" style="padding: 0.55rem 1.25rem; font-size: 0.85rem;">Book Appointment</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker hero-anim h-d1">✦ Bespoke Hair Color • Botanical Care • Bridal Studio</div>
+          <h1 class="hero-anim h-d2">Luminous Hair &amp; <em>Timeless</em> Beauty Craft.</h1>
+          <p class="hero-anim h-d3">
+            Step into a serene, sunlit beauty sanctuary dedicated to dimensional balayage, precision editorial cuts, ammonia-free gloss rituals, and radiant bridal styling.
+          </p>
+          <div class="hero-cta hero-anim h-d4">
+            <a href="#booking" class="btn btn-rose">Book Your Chair</a>
+            <a href="#estimator" class="btn btn-ghost">Estimate Service Cost</a>
+          </div>
+
+          <div class="hero-metrics hero-anim h-d4">
+            <div class="metric-item">
+              <strong><span class="studio-count" data-target="14" data-suffix="+">0</span></strong>
+              <span>Master Stylists &amp; Artists</span>
+            </div>
+            <div class="metric-item">
+              <strong><span class="studio-count" data-target="98" data-suffix="%">0</span></strong>
+              <span>Client Rebook Rate</span>
+            </div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Bond-Safe Formulas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media-wrap hero-anim h-d3">
+          <img
+            src="https://static.vecteezy.com/system/resources/thumbnails/069/638/597/small/luxurious-salon-waiting-area-with-pink-chairs-plants-and-large-windows-free-photo.jpg"
+            data-fallback-1="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80"
+            alt="Luxury beauty salon interior with styling area and soft lighting"
+            class="hero-arch-img"
+          />
+          <div class="hero-note-card">
+            <div class="note-icon">✨</div>
+            <div>
+              <strong style="display: block; color: var(--plum-dark); font-size: 0.92rem;">Complimentary Hair Diagnosis</strong>
+              <span style="font-size: 0.8rem; color: var(--ink-secondary);">Included with every first-visit color &amp; spa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-pair reveal">
+          <img
+            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
+            data-fallback-1="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80"
+            alt="Woman showing glossy medium-length wavy hair with balayage highlights"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80"
+            data-fallback-1="https://images.unsplash.com/photo-1527799820374-68e9b29fb19a?auto=format&fit=crop&w=900&q=80"
+            alt="Hairdresser styling hair in beauty salon"
+          />
+        </div>
+
+        <div class="reveal r-d1">
+          <span class="eyebrow">The Atelier Way</span>
+          <h2 style="font-size: clamp(2.15rem, 3.8vw, 3.2rem); color: var(--plum-dark); margin-bottom: 1rem;">
+            Healthy Hair First, Effortless Glamour Always
+          </h2>
+          <p style="color: var(--ink-secondary);">
+            Great style starts with hair integrity. Every color formula, keratin infusion, and scalp therapy at Atelier Lumière is tailored to your texture, moisture balance, and daily routine.
+          </p>
+
+          <div class="pillars-stack">
+            <div class="pillar-card">
+              <div class="pillar-badge">🌿</div>
+              <div>
+                <strong style="color: var(--plum-dark);">Bond-Building Color Chemistry</strong>
+                <p style="font-size: 0.88rem; color: var(--ink-secondary);">Protects internal hair disulfide bonds during lightening and dimensional toning.</p>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-badge">🕯️</div>
+              <div>
+                <strong style="color: var(--plum-dark);">Calm, Unhurried Studio Flow</strong>
+                <p style="font-size: 0.88rem; color: var(--ink-secondary);">Thoughtful appointment spacing so you never feel rushed in the styling chair.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-blush" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Signature Menu</span>
+        <h2>Curated Hair, Color &amp; Beauty Services</h2>
+        <p>Filter by category to browse sample salon treatments, duration, and starting prices.</p>
+      </div>
+
+      <div class="filter-tabs reveal" role="tablist">
+        <button type="button" class="tab-btn active" data-filter="all">All Services (6)</button>
+        <button type="button" class="tab-btn" data-filter="color">Color &amp; Balayage</button>
+        <button type="button" class="tab-btn" data-filter="cut-spa">Cut &amp; Hair Spa</button>
+        <button type="button" class="tab-btn" data-filter="bridal">Bridal &amp; Glam</button>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal r-d1" data-cat="color">
+          <div class="service-img-box">
+            <img
+              src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80"
+              data-fallback-1="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
+              alt="Sunlit caramel dimensional balayage waves"
+            />
+            <span class="service-cat-pill">Color &amp; Balayage</span>
+            <span class="service-price-pill">From LKR 18,500</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Sunlit Dimensional Balayage</h3>
+              <p>Hand-painted ribbons for soft grow-out, custom gloss toner, bond builder, and signature blowout.</p>
+            </div>
+            <div class="service-foot">
+              <span>~2.5 – 3 hrs</span>
+              <button type="button" class="quick-book-btn" data-service="Sunlit Dimensional Balayage">Select →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card reveal r-d2" data-cat="cut-spa">
+          <div class="service-img-box">
+            <img
+              src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80"
+              data-fallback-1="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80"
+              alt="Precision layered haircut and styling"
+            />
+            <span class="service-cat-pill">Cut &amp; Hair Spa</span>
+            <span class="service-price-pill">From LKR 6,800</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Architectural Cut &amp; Silk Blowout</h3>
+              <p>Tailored dry/wet sculpting for natural movement, aromatic wash massage, and voluminous finish.</p>
+            </div>
+            <div class="service-foot">
+              <span>~75 mins</span>
+              <button type="button" class="quick-book-btn" data-service="Architectural Cut & Silk Blowout">Select →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card reveal r-d3" data-cat="cut-spa">
+          <div class="service-img-box">
+            <img
+              src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80"
+              data-fallback-1="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=80"
+              alt="Botanical beauty and relaxing salon care"
+            />
+            <span class="service-cat-pill">Cut &amp; Hair Spa</span>
+            <span class="service-price-pill">From LKR 9,500</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Botanical Keratin &amp; Care Ritual</h3>
+              <p>Deep hydration, soothing spa treatment, and smoothing finish for soft, manageable hair and skin.</p>
+            </div>
+            <div class="service-foot">
+              <span>~90 mins</span>
+              <button type="button" class="quick-book-btn" data-service="Botanical Keratin & Care Ritual">Select →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card reveal r-d1" data-cat="bridal">
+          <div class="service-img-box">
+            <img
+              src="https://plus.unsplash.com/premium_photo-1661326352695-6cbe1ff74ee9?fm=jpg&amp;q=60&amp;w=1200&amp;auto=format&amp;fit=crop"
+              data-fallback-1="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80"
+              alt="Bridal makeup artist applying wedding makeup"
+            />
+            <span class="service-cat-pill">Bridal &amp; Glam</span>
+            <span class="service-price-pill">From LKR 28,000</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Luminous Bridal Makeup &amp; Hair</h3>
+              <p>Skin-prep hydration, long-wear soft-focus complexion, lashes, and pinned chignon or bridal waves.</p>
+            </div>
+            <div class="service-foot">
+              <span>~2.5 hrs</span>
+              <button type="button" class="quick-book-btn" data-service="Luminous Bridal Makeup & Hair">Select →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card reveal r-d2" data-cat="color">
+          <div class="service-img-box">
+            <img
+              src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80"
+              data-fallback-1="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80"
+              alt="Warm caramel and espresso hair gloss finish"
+            />
+            <span class="service-cat-pill">Color &amp; Balayage</span>
+            <span class="service-price-pill">From LKR 12,400</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Rich Espresso &amp; Mirror Gloss</h3>
+              <p>Deepening tonal glaze with demi-permanent shine boost for brunette and warm honey tones.</p>
+            </div>
+            <div class="service-foot">
+              <span>~105 mins</span>
+              <button type="button" class="quick-book-btn" data-service="Rich Espresso & Mirror Gloss">Select →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card reveal r-d3" data-cat="bridal">
+          <div class="service-img-box">
+            <img
+              src="https://static.vecteezy.com/system/resources/thumbnails/088/031/683/small/beauty-salon-customer-displays-perfectly-polished-nails-photo.jpg"
+              data-fallback-1="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80"
+              alt="Professional manicure and gel nail polish in salon"
+            />
+            <span class="service-cat-pill">Bridal &amp; Glam</span>
+            <span class="service-price-pill">From LKR 5,200</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Spa Manicure &amp; Glossy Gel</h3>
+              <p>Detailed cuticle care, nail-bed shaping, and glossy gel polish cured cleanly for lasting wear.</p>
+            </div>
+            <div class="service-foot">
+              <span>~75 mins</span>
+              <button type="button" class="quick-book-btn" data-service="Spa Manicure & Glossy Gel">Select →</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="estimator">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Interactive Planner</span>
+        <h2>Transformation &amp; Bridal Cost Estimator</h2>
+        <p>Mix and match base services, hair length, and add-on treatments to preview an estimated package total.</p>
+      </div>
+
+      <div class="estimator-panel reveal">
+        <div>
+          <div class="option-group">
+            <label class="group-title">1. Primary Service</label>
+            <div class="choice-pills" id="baseServicePills">
+              <button type="button" class="choice-btn active" data-name="Dimensional Balayage" data-price="18500" data-mins="165">Balayage (18.5k)</button>
+              <button type="button" class="choice-btn" data-name="Cut + Silk Blowout" data-price="6800" data-mins="75">Cut &amp; Blowout (6.8k)</button>
+              <button type="button" class="choice-btn" data-name="Keratin Spa Ritual" data-price="9500" data-mins="90">Keratin Spa (9.5k)</button>
+              <button type="button" class="choice-btn" data-name="Bridal Glam Package" data-price="28000" data-mins="150">Bridal Glam (28k)</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label class="group-title">2. Hair Length</label>
+            <div class="choice-pills" id="hairLengthPills">
+              <button type="button" class="choice-btn active" data-name="Shoulder / Medium" data-add="0" data-mins="0">Medium (+0)</button>
+              <button type="button" class="choice-btn" data-name="Past Shoulder / Long" data-add="3500" data-mins="20">Long (+3.5k)</button>
+              <button type="button" class="choice-btn" data-name="Extra Long / Dense" data-add="6000" data-mins="35">Extra Long (+6k)</button>
+            </div>
+          </div>
+
+          <div class="option-group" style="margin-bottom: 0;">
+            <label class="group-title">3. Optional Add-Ons</label>
+            <div class="addons-list">
+              <label class="addon-check">
+                <input type="checkbox" class="addon-cb" data-price="2800" data-mins="25" checked />
+                <span>Bond Repair Mask (+2,800)</span>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" class="addon-cb" data-price="3200" data-mins="30" />
+                <span>Scalp Detox Steam (+3,200)</span>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" class="addon-cb" data-price="5200" data-mins="75" />
+                <span>Spa Gel Manicure (+5,200)</span>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" class="addon-cb" data-price="2400" data-mins="20" />
+                <span>Silk Lash Add-On (+2,400)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="estimate-summary">
+          <span class="eyebrow" style="color: var(--gold-accent);">Estimated Demo Total</span>
+          <div class="estimate-total" id="estTotal">LKR 21,300</div>
+          <p style="font-size: 0.86rem; color: rgba(253, 249, 245, 0.78);">
+            Final quote is confirmed after a quick in-chair strand and texture consultation.
+          </p>
+
+          <ul class="estimate-meta">
+            <li><span>Selected Base</span><strong id="estBaseLabel">Dimensional Balayage</strong></li>
+            <li><span>Length Tier</span><strong id="estLenLabel">Shoulder / Medium</strong></li>
+            <li><span>Estimated Time</span><strong id="estTimeLabel">~3h 10m</strong></li>
+          </ul>
+
+          <a href="#booking" class="btn btn-rose" style="width: 100%;">
+            Book With This Selection →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-blush" id="lookbook">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Signature Looks</span>
+        <h2>Editorial Lookbook &amp; Finishes</h2>
+        <p>Switch lookbook tabs to filter sample hair &amp; beauty inspiration boards.</p>
+      </div>
+
+      <div class="lookbook-tabs reveal" role="tablist">
+        <button type="button" class="tab-btn look-tab active" data-look="all">All Looks (4)</button>
+        <button type="button" class="tab-btn look-tab" data-look="editorial">Soft Waves &amp; Studio</button>
+        <button type="button" class="tab-btn look-tab" data-look="bridal">Bridal &amp; Nails</button>
+      </div>
+
+      <div class="lookbook-grid">
+        <article class="look-card reveal r-d1" data-look="editorial">
+          <img
+            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+            data-fallback-1="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+            alt="Caramel balayage waves finish"
+          />
+          <span class="look-tag">Caramel Ribbon Waves</span>
+        </article>
+
+        <article class="look-card reveal r-d2" data-look="bridal">
+          <img
+            src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+            data-fallback-1="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+            alt="Makeup brushes and beauty essentials"
+          />
+          <span class="look-tag">Soft-Glam Brush Kit</span>
+        </article>
+
+        <article class="look-card reveal r-d3" data-look="editorial">
+          <img
+            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+            data-fallback-1="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+            alt="Sunlit salon interior with styling stations"
+          />
+          <span class="look-tag">Atelier Styling Chairs</span>
+        </article>
+
+        <article class="look-card reveal r-d3" data-look="bridal">
+          <img
+            src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+            data-fallback-1="https://static.vecteezy.com/system/resources/thumbnails/088/031/683/small/beauty-salon-customer-displays-perfectly-polished-nails-photo.jpg"
+            alt="Salon gel manicure polish and nail care"
+          />
+          <span class="look-tag">Glossy Gel Manicure</span>
+        </article>
+      </div>
+
+      <div id="stylists" style="padding-top: 1.5rem;">
+        <div class="section-head reveal">
+          <span class="eyebrow">Creative Team</span>
+          <h2>Lead Colorists &amp; Artists</h2>
+          <p>Sample stylist cards highlighting specialties across balayage, cuts, and bridal beauty.</p>
+        </div>
+
+        <div class="stylists-grid">
+          <article class="stylist-card reveal r-d1">
+            <div class="stylist-photo">
+              <img
+                src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                data-fallback-1="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                alt="Lead bridal and makeup artist"
+              />
+            </div>
+            <div class="stylist-info">
+              <h3>Tharushi Senanayake</h3>
+              <span class="stylist-role">Lead Bridal &amp; Makeup Artist</span>
+              <p>Specializes in radiant bridal complexions, soft eye definition, and timeless styling.</p>
+            </div>
+          </article>
+
+          <article class="stylist-card reveal r-d2">
+            <div class="stylist-photo">
+              <img
+                src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                data-fallback-1="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                alt="Creative hair and cut specialist"
+              />
+            </div>
+            <div class="stylist-info">
+              <h3>Nethmi Jayawardena</h3>
+              <span class="stylist-role">Creative Hair &amp; Cut Specialist</span>
+              <p>Crafts tailored silhouettes, face-framing layers, and healthy, easy-to-style finishes.</p>
+            </div>
+          </article>
+
+          <article class="stylist-card reveal r-d3">
+            <div class="stylist-photo">
+              <img
+                src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                data-fallback-1="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                alt="Spa and skin care specialist"
+              />
+            </div>
+            <div class="stylist-info">
+              <h3>Dinithi Wijesinghe</h3>
+              <span class="stylist-role">Skin &amp; Spa Ritual Specialist</span>
+              <p>Focused on soothing facial treatments, glowing skin prep, and restorative salon rituals.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="bridal-banner reveal">
+        <div>
+          <span class="eyebrow" style="color: var(--gold-accent);">Private Bridal Suite</span>
+          <h2 style="font-size: clamp(2rem, 3.6vw, 2.95rem); margin-bottom: 0.85rem;">
+            Bridal Mornings &amp; Group Suites
+          </h2>
+          <p style="color: rgba(253, 249, 245, 0.82); font-size: 0.95rem;">
+            Host your bridal party or special celebration in our private champagne lounge with dedicated artists, refreshing botanicals, and calm lighting.
+          </p>
+        </div>
+        <img
+          src="https://plus.unsplash.com/premium_photo-1661290231745-15f1ed6fea88?fm=jpg&amp;q=60&amp;w=1200&amp;auto=format&amp;fit=crop"
+          data-fallback-1="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&amp;fit=crop&w=1000&q=80"
+          alt="Beauty preparation tools and bridal suite care"
+          class="bridal-img"
+        />
+      </div>
+
+      <div class="booking-box reveal">
+        <div>
+          <span class="eyebrow">Reservations</span>
+          <h2 style="font-size: clamp(2rem, 3.5vw, 2.5rem); color: var(--plum-dark); margin-bottom: 0.85rem;">
+            Request Your Appointment
+          </h2>
+          <p style="color: var(--ink-secondary); font-size: 0.94rem;">
+            Choose your preferred treatment, stylist or suite, and date. Our studio concierge confirms slots daily.
+          </p>
+
+          <div class="studio-details">
+            <div class="detail-row">
+              <div class="detail-icon">📍</div>
+              <div>
+                <strong style="color: var(--plum-dark);">Studio Address</strong>
+                <div style="color: var(--ink-secondary); font-size: 0.9rem;">No. 24, Flower Road, Colombo 07 (Sample Address)</div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-icon">📞</div>
+              <div>
+                <strong style="color: var(--plum-dark);">Concierge Line</strong>
+                <div style="color: var(--ink-secondary); font-size: 0.9rem;">+94 11 234 8890 (Sample Number)</div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-icon">🕒</div>
+              <div>
+                <strong style="color: var(--plum-dark);">Hours</strong>
+                <div style="color: var(--ink-secondary); font-size: 0.9rem;">Tue – Sun: 9:00 AM – 8:00 PM (Mon by Bridal Appt)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="appt-form" id="apptForm">
+          <div class="two-col">
+            <div class="field">
+              <label for="clientName">Full Name</label>
+              <input type="text" id="clientName" placeholder="e.g. Dilani Perera" required />
+            </div>
+            <div class="field">
+              <label for="clientPhone">Mobile / WhatsApp</label>
+              <input type="tel" id="clientPhone" placeholder="+94 77 321 9876" required />
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="apptService">Service Selection</label>
+              <select id="apptService">
+                <option value="Sunlit Dimensional Balayage">Sunlit Dimensional Balayage</option>
+                <option value="Architectural Cut & Silk Blowout">Architectural Cut &amp; Silk Blowout</option>
+                <option value="Botanical Keratin & Care Ritual">Botanical Keratin &amp; Care Ritual</option>
+                <option value="Luminous Bridal Makeup & Hair">Luminous Bridal Makeup &amp; Hair</option>
+                <option value="Rich Espresso & Mirror Gloss">Rich Espresso &amp; Mirror Gloss</option>
+                <option value="Spa Manicure & Glossy Gel">Spa Manicure &amp; Glossy Gel</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="apptDate">Preferred Date</label>
+              <input type="date" id="apptDate" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="apptNotes">Hair History, Inspiration or Event Notes</label>
+            <textarea id="apptNotes" rows="3" placeholder="Current hair shade, box dye history, bridal date, preferred time..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-rose" style="width: 100%;">Submit Demo Appointment Request</button>
+          <div class="appt-success" id="apptSuccess">
+            ✓ Demo appointment request recorded! In a live salon site, this connects directly to your booking calendar or WhatsApp concierge.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <a href="#home" class="brand" style="color: #ffffff; margin-bottom: 0.75rem;">
+            <span class="brand-emblem" style="background: var(--rose-gold); color: #ffffff;">✦</span>
+            <span>ATELIER LUMIÈRE</span>
+          </a>
+          <p style="max-width: 310px;">
+            Champagne-cream and espresso-plum beauty studio concept built for smooth motion, interactive pricing, and mobile/desktop responsiveness.
+          </p>
+        </div>
+
+        <div>
+          <h4>Sections</h4>
+          <ul>
+            <li><a href="#story">Philosophy</a></li>
+            <li><a href="#services">Signature Services</a></li>
+            <li><a href="#estimator">Cost Estimator</a></li>
+            <li><a href="#lookbook">Lookbook</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Hours</h4>
+          <ul>
+            <li>Tue–Fri: 9:30 AM – 7:30 PM</li>
+            <li>Sat–Sun: 9:00 AM – 8:00 PM</li>
+            <li>Monday: Private Bridal Only</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>No. 24, Flower Road, Colombo 07</li>
+            <li>+94 11 234 8890</li>
+            <li>hello@atelierlumiere-demo.example</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <div>© 2026 ATELIER LUMIÈRE (Concept Demo). All services, pricing &amp; stylist profiles are sample placeholders.</div>
+        <div>16 Images • Multi-Stage Fallback • Mobile &amp; Desktop Responsive</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const salonFallbackSvg =
+      'data:image/svg+xml;charset=UTF-8,' +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650">
+          <rect width="900" height="650" fill="#f6ede6"/>
+          <rect x="42" y="42" width="816" height="566" rx="28" fill="#fdf9f5" stroke="#26161d" stroke-opacity="0.16" stroke-width="2"/>
+          <text x="450" y="312" font-family="Georgia, serif" font-size="36" fill="#26161d" text-anchor="middle">ATELIER LUMIÈRE</text>
+          <text x="450" y="358" font-family="sans-serif" font-size="18" fill="#b86b52" text-anchor="middle">Beauty &amp; Hair Studio Preview</text>
+        </svg>`
+      );
+
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function onError() {
+        const secondaryUrl = this.getAttribute('data-fallback-1');
+        if (secondaryUrl && !this.dataset.triedSecondary) {
+          this.dataset.triedSecondary = '1';
+          this.src = secondaryUrl;
+        } else if (!this.dataset.triedSvg) {
+          this.dataset.triedSvg = '1';
+          this.src = salonFallbackSvg;
+        }
+      });
+    });
+
+    const demoModal = document.getElementById('demoModal');
+    const enterSalonBtn = document.getElementById('enterSalonBtn');
+    let countersStarted = false;
+
+    function runStudioCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+
+      document.querySelectorAll('.studio-count').forEach(el => {
+        const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 1100;
+        const start = performance.now();
+
+        function step(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+
+        requestAnimationFrame(step);
+      });
+    }
+
+    enterSalonBtn.addEventListener('click', () => {
+      demoModal.classList.add('hidden');
+      setTimeout(() => {
+        document.body.classList.add('salon-ready');
+        runStudioCounters();
+      }, 110);
+    });
+
+    const scrollProgress = document.getElementById('scrollProgress');
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      const top = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = total > 0 ? Math.min(100, Math.max(0, (top / total) * 100)) : 0;
+      scrollProgress.style.width = percent + '%';
+
+      if (top > 20) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    }, { passive: true });
+
+    const revealNodes = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    revealNodes.forEach(node => revealObserver.observe(node));
+
+    const mobileBtn = document.getElementById('mobileBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        navLinks.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const serviceTabs = document.querySelectorAll('#services .tab-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    serviceTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        serviceTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const selected = tab.getAttribute('data-filter');
+        serviceCards.forEach(card => {
+          const cat = card.getAttribute('data-cat');
+          card.style.display = (selected === 'all' || cat === selected) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const apptServiceSelect = document.getElementById('apptService');
+    document.querySelectorAll('.quick-book-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const srvName = btn.getAttribute('data-service');
+        if (apptServiceSelect) {
+          for (const opt of apptServiceSelect.options) {
+            if (opt.value === srvName) {
+              apptServiceSelect.value = srvName;
+              break;
+            }
+          }
+        }
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    const baseServicePills = document.querySelectorAll('#baseServicePills .choice-btn');
+    const hairLengthPills = document.querySelectorAll('#hairLengthPills .choice-btn');
+    const addonCbs = document.querySelectorAll('.addon-cb');
+    const estTotalEl = document.getElementById('estTotal');
+    const estBaseLabel = document.getElementById('estBaseLabel');
+    const estLenLabel = document.getElementById('estLenLabel');
+    const estTimeLabel = document.getElementById('estTimeLabel');
+
+    let selectedBase = { name: 'Dimensional Balayage', price: 18500, mins: 165 };
+    let selectedLength = { name: 'Shoulder / Medium', add: 0, mins: 0 };
+
+    function updateEstimate(bump = true) {
+      let total = selectedBase.price + selectedLength.add;
+      let totalMins = selectedBase.mins + selectedLength.mins;
+
+      addonCbs.forEach(cb => {
+        if (cb.checked) {
+          total += parseInt(cb.getAttribute('data-price'), 10) || 0;
+          totalMins += parseInt(cb.getAttribute('data-mins'), 10) || 0;
+        }
+      });
+
+      estTotalEl.textContent = 'LKR ' + total.toLocaleString();
+      estBaseLabel.textContent = selectedBase.name;
+      estLenLabel.textContent = selectedLength.name;
+
+      const hrs = Math.floor(totalMins / 60);
+      const rem = totalMins % 60;
+      estTimeLabel.textContent = hrs > 0 ? `~${hrs}h ${rem}m` : `~${rem}m`;
+
+      if (bump) {
+        estTotalEl.classList.remove('bump');
+        void estTotalEl.offsetWidth;
+        estTotalEl.classList.add('bump');
+      }
+    }
+
+    baseServicePills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        baseServicePills.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedBase = {
+          name: btn.getAttribute('data-name'),
+          price: parseInt(btn.getAttribute('data-price'), 10) || 0,
+          mins: parseInt(btn.getAttribute('data-mins'), 10) || 0
+        };
+        updateEstimate(true);
+      });
+    });
+
+    hairLengthPills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        hairLengthPills.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedLength = {
+          name: btn.getAttribute('data-name'),
+          add: parseInt(btn.getAttribute('data-add'), 10) || 0,
+          mins: parseInt(btn.getAttribute('data-mins'), 10) || 0
+        };
+        updateEstimate(true);
+      });
+    });
+
+    addonCbs.forEach(cb => cb.addEventListener('change', () => updateEstimate(true)));
+    updateEstimate(false);
+
+    const lookTabs = document.querySelectorAll('.look-tab');
+    const lookCards = document.querySelectorAll('.look-card');
+
+    lookTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        lookTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const lookFilter = tab.getAttribute('data-look');
+        lookCards.forEach(card => {
+          const cat = card.getAttribute('data-look');
+          card.style.display = (lookFilter === 'all' || cat === lookFilter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    const apptForm = document.getElementById('apptForm');
+    const apptSuccess = document.getElementById('apptSuccess');
+
+    apptForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      apptSuccess.style.display = 'block';
+      apptForm.reset();
+    });
+  </script>
+</body>
+</html>
+
